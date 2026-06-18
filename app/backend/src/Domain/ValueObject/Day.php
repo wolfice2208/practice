@@ -25,7 +25,19 @@ final readonly class Day
 
     public function plusDays(Interval $interval): self
     {
-        $date = (new DateTimeImmutable($this->value))->modify('+' . $interval->days . ' days');
+        return $this->plusCalendarDays($interval->days);
+    }
+
+    public function plusCalendarDays(int $days): self
+    {
+        $date = (new DateTimeImmutable($this->value))->modify('+' . $days . ' days');
+
+        return new self($date->format('Y-m-d'));
+    }
+
+    public function minusCalendarDays(int $days): self
+    {
+        $date = (new DateTimeImmutable($this->value))->modify('-' . $days . ' days');
 
         return new self($date->format('Y-m-d'));
     }
